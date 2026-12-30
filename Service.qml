@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 
 // Unified Omarchy shell service for Ambient Desktop:
 // 1. Mouse-only auto-hide for the status bar (ignores keyboard typing).
@@ -20,7 +20,7 @@ Item {
   property string lastEvent: "init"
 
   readonly property string home: Quickshell.env("HOME")
-  readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || "/tmp"
+  readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || (home + "/.cache/omarchy/ambient-desktop")
   readonly property string cursorScript: decodeURIComponent(Qt.resolvedUrl("scripts/cursor_watch.py").toString().replace(/^file:\/\//, ""))
   readonly property string ambienceScript: decodeURIComponent(Qt.resolvedUrl("scripts/ambience_daemon.py").toString().replace(/^file:\/\//, ""))
   readonly property string statusOutPath: runtimeDir + "/omarchy-ambient-desktop-service.json"
@@ -32,7 +32,7 @@ Item {
   }
 
   function writeServiceState() {
-    var payload = JSON.stringify({
+    const payload = JSON.stringify({
       autoHideEnabled: root.autoHideEnabled,
       idleSeconds: root.idleSeconds,
       barsHidden: root.appliedBarHidden,
@@ -44,7 +44,7 @@ Item {
     stateWriter.command = [
       "bash",
       "-c",
-      'printf "%s\n" "$1" > "$2.tmp" && mv "$2.tmp" "$2"',
+      'mkdir -p "$(dirname "$2")" && printf "%s\n" "$1" > "$2.tmp" && mv "$2.tmp" "$2"',
       "bash",
       payload,
       root.statusOutPath
@@ -70,9 +70,9 @@ Item {
   }
 
   function runAmbienceCli(args) {
-    var cmd = ["/usr/bin/python3", root.ambienceScript]
-    for (var i = 0; i < args.length; i++) cmd.push(String(args[i]))
-    Util.execArgv(cmd)
+    const cmd = ["/usr/bin/python3", root.ambienceScript]
+    for (let i = 0; i < args.length; i++) cmd.push(String(args[i]))
+    Commons.Util.execArgv(cmd)
   }
 
   // --------------------------------------------------- mouse-only bar watcher
@@ -84,7 +84,7 @@ Item {
     running: root.autoHideEnabled && root.idleSeconds > 0
     stdout: SplitParser {
       onRead: function(line) {
-        var cmd = String(line || "").trim()
+        const cmd = String(line || "").trim()
         if (cmd === "hide") {
           root.logEvent("mouse-idle-hide")
           root.syncBars(true)
@@ -143,8 +143,8 @@ Item {
 
   // ---------------------------------------------------------------------- IPC
 
-  ShellIpc {
-    target: "samfortachon.ambient-desktop"
+  Commons.ShellIpc {
+    target: "io.github.samfortachon.ambient-desktop"
 
     function status(): string {
       return JSON.stringify({
@@ -166,7 +166,7 @@ Item {
     }
 
     function setAutoHide(value: string): string {
-      var next = String(value).toLowerCase() === "true" || value === "1"
+      const next = String(value).toLowerCase() === "true" || value === "1"
       root.autoHideEnabled = next
       if (!next) root.syncBars(false)
       root.logEvent(next ? "autohide-on" : "autohide-off")
@@ -189,7 +189,7 @@ Item {
     }
 
     function setVolume(level: string): string {
-      var num = parseInt(level, 10)
+      const num = parseInt(level, 10)
       if (isNaN(num)) return "invalid"
       root.runAmbienceCli(["volume", String(Math.max(0, Math.min(100, num)))])
       return "ok"

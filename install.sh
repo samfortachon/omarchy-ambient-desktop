@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_ID="samfortachon.ambient-desktop"
+PLUGIN_ID="io.github.samfortachon.ambient-desktop"
 PLUGINS_DIR="$HOME/.config/omarchy/plugins"
 TARGET_DIR="$PLUGINS_DIR/$PLUGIN_ID"
 HYPR_LOOK="$HOME/.config/hypr/looknfeel.lua"
@@ -21,25 +21,28 @@ rsync -a --delete \
 chmod +x "$TARGET_DIR/scripts/cursor_watch.py" "$TARGET_DIR/scripts/ambience_daemon.py"
 omarchy plugin validate "$TARGET_DIR"
 
-# Stop legacy standalone services/plugins if migrating from earlier setup
+# Migrate cleanly from earlier standalone/legacy names
 if systemctl --user is-active --quiet wallpaper-ambience.service 2>/dev/null || \
    systemctl --user is-enabled --quiet wallpaper-ambience.service 2>/dev/null; then
-  echo "==> Disabling legacy wallpaper-ambience.service (now managed inside plugin)"
+  echo "==> Disabling legacy wallpaper-ambience.service"
   systemctl --user disable --now wallpaper-ambience.service 2>/dev/null || true
 fi
-if [[ -d "$PLUGINS_DIR/samfortachon.auto-hide-bars" ]]; then
-  echo "==> Disabling legacy samfortachon.auto-hide-bars plugin"
-  omarchy plugin disable samfortachon.auto-hide-bars 2>/dev/null || true
-fi
+for old_id in samfortachon.auto-hide-bars samfortachon.ambient-desktop; do
+  if [[ -d "$PLUGINS_DIR/$old_id" ]]; then
+    echo "==> Removing legacy plugin $old_id"
+    omarchy plugin disable "$old_id" 2>/dev/null || true
+    rm -rf "$PLUGINS_DIR/$old_id"
+  fi
+done
 
-echo "==> Enabling $PLUGIN_ID"
+echo "==> Rescanning and enabling $PLUGIN_ID"
+omarchy-shell shell rescanPlugins >/dev/null 2>&1 || true
 omarchy plugin enable "$PLUGIN_ID"
 
 echo "==> Applying transparent bar and disabling dock"
 omarchy bar background none
 omarchy dock visibility off
 
-# Apply smooth slide animation to cloned bar if not yet present
 USER_BAR_DIR="$PLUGINS_DIR/${USER}.bar"
 if [[ ! -d "$USER_BAR_DIR" ]]; then
   echo "==> Cloning omarchy.bar and applying smooth slide patch"
@@ -47,10 +50,9 @@ if [[ ! -d "$USER_BAR_DIR" ]]; then
 fi
 if [[ -f "$USER_BAR_DIR/Bar.qml" ]] && ! grep -q "hideProgress" "$USER_BAR_DIR/Bar.qml"; then
   patch -p0 "$USER_BAR_DIR/Bar.qml" < "$REPO_DIR/patches/bar-smooth-slide.patch" || \
-    echo "WARN: Could not auto-apply bar-smooth-slide.patch (Bar.qml may have diverged)"
+    echo "WARN: Could not auto-apply bar-smooth-slide.patch"
 fi
 
-# Apply Slant cinematic pullback patch if bjarneo.slant is installed and unpatched
 SLANT_DIR="$PLUGINS_DIR/bjarneo.slant"
 if [[ -f "$SLANT_DIR/Main.qml" ]] && ! grep -q "openWithPullback" "$SLANT_DIR/Main.qml"; then
   echo "==> Applying Slant pullback animation patch"
@@ -58,7 +60,6 @@ if [[ -f "$SLANT_DIR/Main.qml" ]] && ! grep -q "openWithPullback" "$SLANT_DIR/Ma
     echo "WARN: Could not auto-apply slant-pullback.patch"
 fi
 
-# Install Hyprland smooth window-lift & Slant layer rules idempotently
 if [[ -f "$HYPR_LOOK" ]] && ! grep -q "barSmooth" "$HYPR_LOOK"; then
   echo "==> Adding Hyprland animation rules to $HYPR_LOOK"
   cp "$HYPR_LOOK" "${HYPR_LOOK}.bak.$(date +%s)"
@@ -73,6 +74,3 @@ sleep 2
 
 echo "==> Status check:"
 omarchy-shell "$PLUGIN_ID" status || true
-echo ""
-echo "Done! To download any missing tracks from default-config.json, run:"
-echo "  $TARGET_DIR/scripts/ambience_daemon.py fetch-tracks"

@@ -1,48 +1,96 @@
-# Omarchy Ambient Desktop (`samfortachon.ambient-desktop`)
+# Omarchy Ambient Desktop (`io.github.samfortachon.ambient-desktop`)
 
-Plugin todo-en-uno para **Omarchy + Hyprland** que combina música ambiental única por fondo de pantalla, auto-ocultado de barra solo por ratón, subida suave sincronizada con las ventanas y animación cinemática de apertura en Slant.
+An Omarchy 4.6+ shell plugin (`service` + `bar-widget`) that brings per-wallpaper ambient audio with smooth cubic-calibrated window fades, wallpaper-picker volume ducking, and a mouse-only auto-hiding status bar (ignoring keyboard typing).
 
-## Qué incluye
+## Features
 
-1. **Servicio unificado (`Service.qml`)**:
-   - **Audio ambiental por fondo (`scripts/ambience_daemon.py`)**:
-     - Cada uno de los **60 fondos** (`hollow-knight`, `ciudad`, `paisajes`, `star-wars`) reproduce su propia canción normalizada (`-16 LUFS`, Opus 160 kbps) y luego continúa con la playlist del tema en bucle.
-     - Solo suena cuando el workspace activo está libre (0 ventanas visibles, pantalla encendida y desbloqueada).
-     - *Fade-out* gradual de **`2500 ms`** calibrado a la curva cúbica de `mpv` al abrir cualquier ventana/terminal, y *fade-in* de **`2000 ms`** al volver al escritorio.
-     - *Ducking* automático de **`600 ms`** al **`55%`** del volumen al abrir el selector de fondos (`omarchy-slant` / `omarchy-image-selector`).
-   - **Auto-ocultado de barra solo por ratón (`scripts/cursor_watch.py`)**:
-     - Oculta la barra tras **`3 segundos`** sin mover el ratón.
-     - **Ignora completamente el teclado** (escribir o usar atajos no despierta la barra).
-2. **Widget opcional de barra (`BarWidget.qml` + `i18n/`)**:
-   - Indicador minimalista con `PopupCard` para ver la canción actual, cambiar de pista (`prev`/`next`), silenciar, subir/bajar volumen y activar/desactivar el auto-ocultado.
-   - Multi-idioma (`en.json` y `es.json`) siguiendo el idioma de Omarchy en vivo.
-3. **Parches y reglas de movimiento**:
-   - [patches/bar-smooth-slide.patch](patches/bar-smooth-slide.patch): deslizamiento suave (`600 ms` subida / `550 ms` bajada) en `Bar.qml`.
-   - [patches/slant-pullback.patch](patches/slant-pullback.patch): animación cinemática *pullback* (`580 ms`) al abrir `Super + Ctrl + Space` y expansión suave (`420 ms`) al cancelar con `Esc`.
-   - [config/hypr-animations.lua](config/hypr-animations.lua): curva `barSmooth` (`windowsMove` `speed = 5.8`) sincronizada con la barra + `no_anim` en `omarchy-slant`.
+- **Per-wallpaper ambient audio (`scripts/ambience_daemon.py`)**:
+  - Maps individual wallpapers (and section playlists) to normalized Opus tracks (`-16 LUFS`).
+  - Plays only when the active Hyprland workspace has zero visible windows, display DPMS is on, and the session is unlocked.
+  - Smooth `2500 ms` cubic-calibrated fade-out when opening any window/terminal, and `2000 ms` fade-in when returning to the empty desktop.
+  - Smooth `600 ms` volume ducking (`55%` of base volume) while `omarchy-slant` or `omarchy-image-selector` is open.
+- **Mouse-only auto-hide bar (`scripts/cursor_watch.py`)**:
+  - Hides the status bar after `3s` without pointer movement.
+  - Completely ignores keyboard typing and shortcuts.
+- **Theme-aware bar widget (`AmbientBarWidget.qml`)**:
+  - Supports horizontal and vertical bars (`root.vertical`, `root.fixedEdge`, `root.underFullscreen`), transparent bars (`root.barForeground`), and live translations (`en`, `es`).
+  - Click opens a `PopupCard` with current track, prev/next, mute/unmute, volume `-`/`+`, and auto-hide toggle.
+  - Right-click toggles mute; middle-click skips to the next track.
+- **Optional motion patches (`patches/`, `config/hypr-animations.lua`)**:
+  - Smooth `600 ms` / `550 ms` `Bar.qml` slide animation synchronized with Hyprland `windowsMove` (`barSmooth`).
+  - Cinematic `580 ms` pullback open / `420 ms` cancel-expand animation for `bjarneo.slant`.
 
-## Instalación
+## Dependencies
+
+- Omarchy `4.6+` (with `omarchy-shell` / Quickshell and Hyprland)
+- `python3` (standard library only)
+- `mpv` (audio playback via UNIX IPC socket)
+- `yt-dlp` and `ffmpeg` (optional, only required to download/normalize tracks via `fetch-tracks`, `add`, or `set`)
+
+## Installation
+
+### Via Omarchy CLI (from Git)
+
+```bash
+omarchy plugin add <your-git-repo-url> --enable
+```
+
+### From local checkout (`~/Projects/omarchy-ambient-desktop`)
 
 ```bash
 cd ~/Projects/omarchy-ambient-desktop
 ./install.sh
 ```
 
-Si lo instalas en una máquina nueva sin los `.opus` descargados:
+To place the optional control icon on your bar:
 
 ```bash
-~/.config/omarchy/plugins/samfortachon.ambient-desktop/scripts/ambience_daemon.py fetch-tracks
+omarchy bar put io.github.samfortachon.ambient-desktop --section right
 ```
 
-También es un repositorio válido de plugin Omarchy (`omarchy plugin validate ~/Projects/omarchy-ambient-desktop`), listo para publicar en Git e instalar con `omarchy plugin add <repo-url> --enable`.
-
-## Comandos IPC útiles
+To download any missing tracks from `config/default-config.json`:
 
 ```bash
-omarchy-shell samfortachon.ambient-desktop status
-omarchy-shell samfortachon.ambient-desktop toggleMute
-omarchy-shell samfortachon.ambient-desktop nextTrack
-omarchy-shell samfortachon.ambient-desktop prevTrack
-omarchy-shell samfortachon.ambient-desktop setVolume 45
-omarchy-shell samfortachon.ambient-desktop toggleAutoHide
+~/.config/omarchy/plugins/io.github.samfortachon.ambient-desktop/scripts/ambience_daemon.py fetch-tracks
 ```
+
+## Usage
+
+### Shell IPC
+
+```bash
+omarchy-shell io.github.samfortachon.ambient-desktop status
+omarchy-shell io.github.samfortachon.ambient-desktop toggleMute
+omarchy-shell io.github.samfortachon.ambient-desktop nextTrack
+omarchy-shell io.github.samfortachon.ambient-desktop prevTrack
+omarchy-shell io.github.samfortachon.ambient-desktop setVolume 45
+omarchy-shell io.github.samfortachon.ambient-desktop toggleAutoHide
+```
+
+### Audio CLI
+
+```bash
+~/.config/omarchy/plugins/io.github.samfortachon.ambient-desktop/scripts/ambience_daemon.py status
+~/.config/omarchy/plugins/io.github.samfortachon.ambient-desktop/scripts/ambience_daemon.py list
+~/.config/omarchy/plugins/io.github.samfortachon.ambient-desktop/scripts/ambience_daemon.py add ciudad "https://www.youtube.com/watch?v=..."
+```
+
+## Removal
+
+### Via Omarchy CLI
+
+```bash
+omarchy plugin disable io.github.samfortachon.ambient-desktop
+omarchy plugin remove io.github.samfortachon.ambient-desktop
+omarchy toggle bar off
+```
+
+### Via script
+
+```bash
+~/Projects/omarchy-ambient-desktop/uninstall.sh
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "samfortachon.ambient-desktop",
+  "id": "io.github.samfortachon.ambient-desktop",
   "name": "Ambient Desktop",
   "version": "1.0.0",
   "author": "samfortachon",
-  "description": "Per-wallpaper ambient music with smooth window fades and Slant ducking, plus mouse-only auto-hiding bar.",
+  "description": "Per-wallpaper ambient music with smooth window fades and Slant picker ducking, plus mouse-only auto-hiding bar.",
   "kinds": [
     "service",
     "bar-widget"
@@ -12,7 +12,7 @@
   "keepLoaded": true,
   "entryPoints": {
     "service": "Service.qml",
-    "barWidget": "BarWidget.qml"
+    "barWidget": "AmbientBarWidget.qml"
   },
   "barWidget": {
     "displayName": "Ambient Desktop",

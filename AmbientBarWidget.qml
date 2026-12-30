@@ -1,15 +1,16 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
 import qs.Commons as Commons
-import qs.Ui
+import qs.Ui as Ui
 
-BarWidget {
+Ui.BarWidget {
   id: root
-  moduleName: "samfortachon.ambient-desktop"
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  moduleName: "io.github.samfortachon.ambient-desktop"
+
+  // Support both horizontal and vertical bars cleanly via BarWidget + PluginBarApi.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   property bool popupOpen: false
   property bool audioPlaying: false
@@ -21,16 +22,25 @@ BarWidget {
   property bool autoHideOn: true
   property int idleSec: 3
 
-  readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || "/tmp"
+  readonly property string home: Quickshell.env("HOME")
+  readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || (home + "/.cache/omarchy/ambient-desktop")
+  readonly property color barForeground: root.bar ? root.bar.barForeground : Commons.Color.foreground
+  readonly property color mutedPopupText: Commons.Util.alpha(Commons.Color.popups.text, 0.65)
 
   function close() { popupOpen = false }
 
+  onUnderFullscreenChanged: {
+    if (root.underFullscreen && root.popupOpen) root.popupOpen = false
+  }
+
   function callService(method, args) {
-    if (Commons.IpcRegistry) Commons.IpcRegistry.call("samfortachon.ambient-desktop", method, args || [])
+    if (Commons.IpcRegistry) {
+      Commons.IpcRegistry.call("io.github.samfortachon.ambient-desktop", method, args || [])
+    }
   }
 
   function parseAudioState(raw) {
-    var data
+    let data = null
     try { data = JSON.parse(raw || "{}") } catch (e) { return }
     if (!data || typeof data !== "object") return
     audioPlaying = data.playing === true
@@ -43,7 +53,7 @@ BarWidget {
   }
 
   function parseServiceState(raw) {
-    var data
+    let data = null
     try { data = JSON.parse(raw || "{}") } catch (e) { return }
     if (!data || typeof data !== "object") return
     if (typeof data.autoHideEnabled === "boolean") autoHideOn = data.autoHideEnabled
@@ -73,12 +83,18 @@ BarWidget {
     onFileChanged: reload()
   }
 
-  WidgetButton {
+  Ui.WidgetButton {
     id: button
-    anchors.fill: parent
+    width: root.vertical ? root.barSize : implicitWidth
+    height: root.vertical ? implicitHeight : root.barSize
+    x: root.vertical ? 0 : (root.fixedEdge === "end" ? root.width - width : (root.fixedEdge === "start" ? 0 : (root.width - width) / 2))
+    y: root.vertical ? (root.fixedEdge === "end" ? root.height - height : (root.fixedEdge === "start" ? 0 : (root.height - height) / 2)) : 0
     bar: root.bar
+    foreground: root.barForeground
     text: root.audioMuted ? "\u{F075B}" : "\u{F075A}"
     active: root.audioPlaying && !root.audioMuted
+    concealed: root.underFullscreen
+    interactive: !root.underFullscreen
     tooltipText: root.trackTitle ? (root.trackTitle + " (" + root.trackVolume + "%)") : strings.t("tooltip")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.RightButton) {
@@ -91,34 +107,34 @@ BarWidget {
     }
   }
 
-  PopupCard {
+  Ui.PopupCard {
     id: popup
-    anchorItem: root
+    anchorItem: button
     bar: root.bar
     owner: root
-    open: root.popupOpen
-    contentWidth: popup.fittedContentWidth(Style.space(280))
+    open: root.popupOpen && !root.underFullscreen
+    contentWidth: popup.fittedContentWidth(Commons.Style.space(280))
     contentHeight: popup.fittedContentHeight(column.implicitHeight)
 
     Column {
       id: column
       width: parent.width
-      spacing: Style.space(8)
+      spacing: Commons.Style.space(8)
 
       Row {
         width: parent.width
-        spacing: Style.space(8)
+        spacing: Commons.Style.space(8)
 
         Text {
           textFormat: Text.PlainText
           text: strings.t("title")
           color: Commons.Color.popups.text
-          font.family: Style.font.family
-          font.pixelSize: Style.font.subtitle
+          font.family: Commons.Style.font.family
+          font.pixelSize: Commons.Style.font.subtitle
           font.bold: true
         }
 
-        Item { width: Style.space(4); height: 1 }
+        Item { width: Commons.Style.space(4); height: 1 }
 
         Text {
           textFormat: Text.PlainText
@@ -127,9 +143,9 @@ BarWidget {
             : (root.audioReason === "picker_ducked"
               ? strings.t("ducked")
               : (root.audioPlaying ? strings.t("playing") : strings.t("silenced")))
-          color: root.audioPlaying && !root.audioMuted ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text, 0.65)
-          font.family: Style.font.family
-          font.pixelSize: Style.font.body
+          color: root.audioPlaying && !root.audioMuted ? Commons.Color.accent : root.mutedPopupText
+          font.family: Commons.Style.font.family
+          font.pixelSize: Commons.Style.font.body
         }
       }
 
@@ -139,25 +155,25 @@ BarWidget {
         text: root.trackTitle || strings.t("noTrack")
         elide: Text.ElideRight
         color: Commons.Color.popups.text
-        font.family: Style.font.family
-        font.pixelSize: Style.font.body
+        font.family: Commons.Style.font.family
+        font.pixelSize: Commons.Style.font.body
       }
 
       Row {
         width: parent.width
-        spacing: Style.space(6)
+        spacing: Commons.Style.space(6)
 
-        Button {
+        Ui.Button {
           text: "\u{F04AE}"
           onClicked: root.callService("prevTrack", [])
         }
 
-        Button {
+        Ui.Button {
           text: root.audioMuted ? strings.t("unmute") : strings.t("mute")
           onClicked: root.callService("toggleMute", [])
         }
 
-        Button {
+        Ui.Button {
           text: "\u{F04AD}"
           onClicked: root.callService("nextTrack", [])
         }
@@ -165,23 +181,23 @@ BarWidget {
 
       Row {
         width: parent.width
-        spacing: Style.space(6)
+        spacing: Commons.Style.space(6)
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
           text: strings.t("volume") + ": " + Commons.I18n.formatNumber(root.trackVolume) + "%"
           color: Commons.Color.popups.text
-          font.family: Style.font.family
-          font.pixelSize: Style.font.body
+          font.family: Commons.Style.font.family
+          font.pixelSize: Commons.Style.font.body
         }
 
-        Button {
+        Ui.Button {
           text: "-"
           onClicked: root.callService("setVolume", [String(Math.max(0, root.trackVolume - 5))])
         }
 
-        Button {
+        Ui.Button {
           text: "+"
           onClicked: root.callService("setVolume", [String(Math.min(100, root.trackVolume + 5))])
         }
@@ -189,18 +205,18 @@ BarWidget {
 
       Row {
         width: parent.width
-        spacing: Style.space(8)
+        spacing: Commons.Style.space(8)
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
           text: strings.t("autoHide") + " (" + strings.t("autoHideDetail").arg(Commons.I18n.formatNumber(root.idleSec)) + ")"
           color: Commons.Color.popups.text
-          font.family: Style.font.family
-          font.pixelSize: Style.font.body
+          font.family: Commons.Style.font.family
+          font.pixelSize: Commons.Style.font.body
         }
 
-        Button {
+        Ui.Button {
           text: root.autoHideOn ? "ON" : "OFF"
           onClicked: root.callService("toggleAutoHide", [])
         }
