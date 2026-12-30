@@ -33,17 +33,10 @@ https://github.com/user-attachments/assets/0c843f2a-f935-450c-b9bc-03ad8db884dd
 
 ## Installation
 
-### Via Omarchy CLI (from Git)
+No `sudo` or `pkexec` is required. This plugin does not overwrite or modify any user configuration files automatically.
 
 ```bash
 omarchy plugin add https://github.com/samfortachon/omarchy-ambient-desktop.git --enable
-```
-
-### From local checkout (`~/Projects/omarchy-ambient-desktop`)
-
-```bash
-cd ~/Projects/omarchy-ambient-desktop
-./install.sh
 ```
 
 To place the optional control icon on your bar:
@@ -52,10 +45,22 @@ To place the optional control icon on your bar:
 omarchy bar put io.github.samfortachon.ambient-desktop --section right
 ```
 
-To download any missing tracks from `config/default-config.json`:
+To download the optional bundled track catalog defined in `config/default-config.json` into `~/.config/omarchy/ambient-desktop/audio`:
 
 ```bash
 ~/.config/omarchy/plugins/io.github.samfortachon.ambient-desktop/scripts/ambience_daemon.py fetch-tracks
+```
+
+### Optional visual motion presets (manual opt-in)
+
+If you also want the synchronized bar slide animation, transparent bar, dock hidden, and Slant pullback transition shown in the demo, you can apply them manually:
+
+```bash
+omarchy bar background none
+omarchy dock visibility off
+# Optional: append config/hypr-animations.lua to ~/.config/hypr/looknfeel.lua
+# Optional: apply patches/bar-smooth-slide.patch to a cloned omarchy.bar
+# Optional: apply patches/slant-pullback.patch to bjarneo.slant
 ```
 
 ## Usage
@@ -81,18 +86,10 @@ omarchy-shell io.github.samfortachon.ambient-desktop toggleAutoHide
 
 ## Removal
 
-### Via Omarchy CLI
-
 ```bash
 omarchy plugin disable io.github.samfortachon.ambient-desktop
 omarchy plugin remove io.github.samfortachon.ambient-desktop
 omarchy toggle bar off
-```
-
-### Via script
-
-```bash
-~/Projects/omarchy-ambient-desktop/uninstall.sh
 ```
 
 ## Credits
