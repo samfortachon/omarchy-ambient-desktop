@@ -91,6 +91,11 @@ omarchy toggle bar off
 ~/Projects/omarchy-ambient-desktop/uninstall.sh
 ```
 
+## Credits
+
+- Wallpaper picker base: [Slant](https://github.com/bjarneo/slant) by **bjarneo**
+- Expand-to-fullscreen wallpaper transition fork: [vctorgab/slant](https://github.com/vctorgab/slant) (`feat/wallpaper-expand-transition`, PR [bjarneo/slant#1](https://github.com/bjarneo/slant/pull/1))
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
