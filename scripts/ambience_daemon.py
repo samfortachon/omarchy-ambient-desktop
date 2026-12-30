@@ -386,12 +386,20 @@ class MpvWorker:
             "--pause=yes",
             f"--input-ipc-server={self.ipc_path}",
         ]
+        def _set_pdeathsig() -> None:
+            try:
+                libc = ctypes.CDLL("libc.so.6")
+                libc.prctl(1, signal.SIGTERM)  # PR_SET_PDEATHSIG = 1
+            except Exception:
+                pass
+
         log.info("Starting mpv audio backend")
         self.proc = subprocess.Popen(
             cmd,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            preexec_fn=_set_pdeathsig,
         )
         self._current_playlist = ()
         self._current_volume = 0.0
