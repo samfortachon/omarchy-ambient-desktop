@@ -2,6 +2,12 @@
 
 An Omarchy 4.6+ shell plugin (`service` + `bar-widget`) that brings per-wallpaper ambient audio with smooth cubic-calibrated window fades, wallpaper-picker volume ducking, and a mouse-only auto-hiding status bar (ignoring keyboard typing).
 
+## Demo
+
+Watch the demo video (`demo/ambient-desktop-demo-720p.mp4`, or the full 1080p 60fps version on the [v1.0.0 Release](https://github.com/samfortachon/omarchy-ambient-desktop/releases/tag/v1.0.0)):
+
+https://github.com/samfortachon/omarchy-ambient-desktop/raw/main/demo/ambient-desktop-demo-720p.mp4
+
 ## Features
 
 - **Per-wallpaper ambient audio (`scripts/ambience_daemon.py`)**:
@@ -32,7 +38,7 @@ An Omarchy 4.6+ shell plugin (`service` + `bar-widget`) that brings per-wallpape
 ### Via Omarchy CLI (from Git)
 
 ```bash
-omarchy plugin add <your-git-repo-url> --enable
+omarchy plugin add https://github.com/samfortachon/omarchy-ambient-desktop.git --enable
 ```
 
 ### From local checkout (`~/Projects/omarchy-ambient-desktop`)

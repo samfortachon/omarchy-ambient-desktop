@@ -4,3 +4,4 @@ __pycache__/
 audio/
 .muted
 *.bak.*
+demo/ambient-desktop-demo.mp4
