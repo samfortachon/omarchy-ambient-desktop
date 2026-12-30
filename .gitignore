@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 audio/
+demo/
 .muted
 *.bak.*
-demo/ambient-desktop-demo.mp4
