@@ -4,9 +4,11 @@ An Omarchy 4.6+ shell plugin (`service` + `bar-widget`) that brings per-wallpape
 
 ## Demo
 
-Watch the demo video (`demo/ambient-desktop-demo-720p.mp4`, or the full 1080p 60fps version on the [v1.0.0 Release](https://github.com/samfortachon/omarchy-ambient-desktop/releases/tag/v1.0.0)):
+<p align="center">
+  <img src="demo/ambient-desktop-demo.gif" alt="Ambient Desktop Demo" width="100%" />
+</p>
 
-https://github.com/samfortachon/omarchy-ambient-desktop/raw/main/demo/ambient-desktop-demo-720p.mp4
+> Want to hear the real stereo fades & menu ducking? Watch/download the **1080p 60fps MP4 with audio** on the [v1.0.0 Release](https://github.com/samfortachon/omarchy-ambient-desktop/releases/tag/v1.0.0) (or [720p MP4](https://github.com/samfortachon/omarchy-ambient-desktop/raw/main/demo/ambient-desktop-demo-720p.mp4)).
 
 ## Features
 
