@@ -33,7 +33,7 @@ https://github.com/user-attachments/assets/0c843f2a-f935-450c-b9bc-03ad8db884dd
 
 ## Installation
 
-No `sudo` or `pkexec` is required. This plugin does not overwrite or modify any user configuration files automatically.
+Runs entirely as an unprivileged user process and does not overwrite or modify any user configuration files automatically.
 
 ```bash
 omarchy plugin add https://github.com/samfortachon/omarchy-ambient-desktop.git --enable
