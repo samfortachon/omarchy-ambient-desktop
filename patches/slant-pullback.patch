@@ -1,0 +1,399 @@
+diff --git i/Deck.qml w/Deck.qml
+index c651af8..4b08620 100644
+--- i/Deck.qml
++++ w/Deck.qml
+@@ -17,6 +17,9 @@ Item {
+   readonly property bool wide: kind === "backgrounds"
+   property var themes: []
+   property var deletable: []
++  property var sections: []
++  property string activeSection: ""
++  readonly property bool hasSections: wide && sections.length > 1
+   // Images stay loaded while this is true.
+   property bool held: false
+   property bool interactive: true
+@@ -70,29 +73,67 @@ Item {
+     return ""
+   }
+ 
+-  function start(nextKind, items, name) {
++  function activeSectionFilter() {
++    return hasSections ? activeSection : null
++  }
++
++  function start(nextKind, items, name, nextSections) {
+     order = []
+     kind = nextKind
+     themes = items
++    sections = Array.isArray(nextSections) ? nextSections : []
++    activeSection = nextKind === "backgrounds" && sections.length > 1
++      ? Model.sectionForItem(items, name, sections) : ""
+     filter = ""
+     noMatches = false
+     primed = false
+-    show(Model.matches(themes, ""), name)
++    show(Model.matchesSection(themes, "", activeSectionFilter()), name)
+   }
+ 
+   // Take a new list of items, and stay on `name` if it is still there.
+-  function replaceThemes(next, name) {
++  function replaceThemes(next, name, nextSections) {
+     themes = Model.keepShown(themes, next)
++    if (nextSections !== undefined) {
++      sections = Array.isArray(nextSections) ? nextSections : []
++      if (hasSections) {
++        var keep = sections.some(s => s.id === activeSection)
++        if (!keep) activeSection = Model.sectionForItem(themes, name, sections)
++      } else {
++        activeSection = ""
++      }
++    }
+     // A deleted theme can be the last match. The whole list then comes back.
+-    if (Model.matches(next, filter).length === 0) filter = ""
++    if (Model.matchesSection(themes, filter, activeSectionFilter()).length === 0) filter = ""
+     noMatches = false
+-    show(Model.matches(next, filter), name)
++    show(Model.matchesSection(themes, filter, activeSectionFilter()), name)
++  }
++
++  function setSection(sectionId) {
++    if (!hasSections || sectionId === activeSection) return
++    activeSection = sectionId
++    filter = ""
++    noMatches = false
++    var found = Model.matchesSection(themes, "", activeSection)
++    if (found.length === 0) return
++    var currentName = selected ? selected.name : ""
++    var stays = found.some(index => themes[index].name === currentName)
++    show(found, stays ? currentName : themes[found[0]].name)
++  }
++
++  function stepSection(direction) {
++    if (!hasSections) return
++    var idx = 0
++    for (var i = 0; i < sections.length; i++) {
++      if (sections[i].id === activeSection) { idx = i; break }
++    }
++    var nextIdx = Model.mod(idx + direction, sections.length)
++    setSection(sections[nextIdx].id)
+   }
+ 
+   function setFilter(text) {
+     var name = selected ? selected.name : ""
+     filter = text
+-    var found = Model.matches(themes, text)
++    var found = Model.matchesSection(themes, text, activeSectionFilter())
+     noMatches = found.length === 0
+     if (noMatches) return
+     var stays = found.some(index => themes[index].name === name)
+@@ -203,7 +244,7 @@ Item {
+   Rectangle {
+     anchors.fill: parent
+     color: deck.bg
+-    opacity: deck.commit < 1 ? deck.reveal : 0
++    opacity: deck.reveal * Math.min(1, (1 - deck.commit) * 6)
+   }
+ 
+   Repeater {
+@@ -310,6 +351,79 @@ Item {
+     }
+   }
+ 
++  // -------------------------------------------------------------- sections
++
++  Row {
++    id: sectionBar
++    visible: deck.hasSections
++    z: 5
++    x: 36 * deck.unit - (1 - deck.reveal) * 40 * deck.unit
++    y: 32 * deck.unit - deck.commit * 28 * deck.unit
++    spacing: 12 * deck.unit
++    opacity: deck.reveal * Math.max(0, 1 - deck.commit * 2.2)
++
++    Repeater {
++      model: deck.sections
++      delegate: Item {
++        id: tab
++        required property var modelData
++        readonly property bool active: modelData.id === deck.activeSection
++        readonly property real padX: 22 * deck.unit
++        readonly property real tabHeight: 50 * deck.unit
++        readonly property real skewShift: Model.LEAN * tabHeight
++        readonly property real contentWidth: tabLabel.implicitWidth + 10 * deck.unit + tabCount.implicitWidth
++
++        width: contentWidth + padX * 2 + skewShift
++        height: tabHeight
++
++        Skew {
++          id: tabBg
++          x: 0
++          y: 0
++          width: tab.width - tab.skewShift
++          height: tab.height
++          color: tab.active ? deck.accent : deck.bg
++          opacity: tab.active ? 1.0 : (tabMouse.containsMouse ? 0.96 : 0.88)
++          border.width: tab.active ? 0 : Math.max(1, Math.round(1.5 * deck.unit))
++          border.color: tabMouse.containsMouse ? deck.accent : deck.muted
++        }
++
++        Row {
++          x: tab.padX + tab.skewShift / 2
++          height: parent.height
++          spacing: 10 * deck.unit
++
++          Label {
++            id: tabLabel
++            height: parent.height
++            text: tab.modelData.label
++            color: tab.active ? deck.ink : deck.bright
++            font.pixelSize: Math.round(20 * deck.unit)
++            font.bold: tab.active
++          }
++
++          Label {
++            id: tabCount
++            height: parent.height
++            text: Commons.I18n.formatNumber(tab.modelData.count)
++            color: tab.active ? deck.ink : deck.muted
++            opacity: tab.active ? 0.8 : 0.95
++            font.pixelSize: Math.round(15 * deck.unit)
++          }
++        }
++
++        MouseArea {
++          id: tabMouse
++          anchors.fill: parent
++          enabled: deck.interactive
++          hoverEnabled: true
++          cursorShape: Qt.PointingHandCursor
++          onClicked: deck.setSection(tab.modelData.id)
++        }
++      }
++    }
++  }
++
+   // ------------------------------------------------------------------- tag
+ 
+   // The name and the place in the list are the only text. The tag leans on the
+@@ -420,6 +534,12 @@ Item {
+       if (canDelete && !noMatches) deleteRequested(selected.name)
+     } else if (Util.editsFilter(event, filter)) {
+       setFilter(Util.editedFilter(event, filter))
++    } else if (key === Qt.Key_Up || key === Qt.Key_PageUp) {
++      if (hasSections) stepSection(-1)
++      else return false
++    } else if (key === Qt.Key_Down || key === Qt.Key_PageDown) {
++      if (hasSections) stepSection(1)
++      else return false
+     } else if (key === Qt.Key_Left || key === Qt.Key_Backtab || (key === Qt.Key_Tab && event.modifiers & Qt.ShiftModifier)) {
+       step(-1)
+     } else if (key === Qt.Key_Right || key === Qt.Key_Tab) {
+diff --git i/Main.qml w/Main.qml
+index daed178..12eab3f 100644
+--- i/Main.qml
++++ w/Main.qml
+@@ -37,6 +37,7 @@ Item {
+   property string pendingDelete: ""
+   property string themeAfterDelete: ""
+   property var pendingTransition: null
++  property bool openWithPullback: false
+ 
+   // --------------------------------------------- requests from omarchy-shell
+ 
+@@ -102,24 +103,28 @@ Item {
+       Util.notify(Commons.I18n.t("theme.noBackground"), "", "low")
+       return
+     }
+-    showDeck("backgrounds", backgrounds.items, backgrounds.current)
++    showDeck("backgrounds", backgrounds.items, backgrounds.current, backgrounds.sections)
+   }
+ 
+-  function showDeck(kind, items, name) {
++  function showDeck(kind, items, name, sections) {
+     openPending = ""
+     if (deckOpen && deck.kind === kind) return
+     pendingDelete = ""
+     warmTimer.stop()
+     warm = true
+-    deck.start(kind, items, name)
++    deck.start(kind, items, name, sections || [])
+     if (deckOpen) return
+     deckOpen = true
+     deckShown = true
+     flushPendingTransition()
+     fadeOut.stop()
++    fadeIn.stop()
++    openAnim.stop()
+     commitAnim.stop()
++    cancelExpandAnim.stop()
+     commitFadeOut.stop()
+-    deck.commit = 0
++    openWithPullback = (kind === "backgrounds" && Style.duration(1) > 0)
++    deck.commit = openWithPullback ? 1 : 0
+     deck.reveal = 0
+     revealTimeout.restart()
+     revealWhenReady()
+@@ -134,9 +139,29 @@ Item {
+   }
+ 
+   function revealWhenReady() {
+-    if (!deckOpen || deck.reveal > 0 || fadeIn.running || !deck.primed) return
++    if (!deckOpen || deck.reveal > 0 || fadeIn.running || openAnim.running || !deck.primed) return
+     revealTimeout.stop()
+-    fadeIn.restart()
++    if (openWithPullback) {
++      openAnim.restart()
++    } else {
++      fadeIn.restart()
++    }
++  }
++
++  function finishOpenAnim() {
++    if (!openAnim.running) return
++    openAnim.stop()
++    deck.reveal = 1
++    deck.commit = 0
++  }
++
++  function isSelectedCurrentBackground() {
++    if (deck.kind !== "backgrounds" || !deck.selected) return false
++    var curRes = Commons.IpcRegistry ? Commons.IpcRegistry.call("shell", "selectedBackground", []) : { ran: false }
++    var currentBg = curRes.ran ? String(curRes.output || "").trim() : ""
++    if (!currentBg) return false
++    var targetPath = deck.selected.realPath || deck.selected.path
++    return currentBg === targetPath
+   }
+ 
+   // Close the deck. A caller that waits for a file gets an empty answer,
+@@ -152,15 +177,27 @@ Item {
+     deckOpen = false
+     revealTimeout.stop()
+     fadeIn.stop()
++    openAnim.stop()
+     warmTimer.restart()
+     if (committing) {
+       fadeOut.stop()
++      cancelExpandAnim.stop()
+       commitFadeOut.stop()
+       deck.reveal = 1
++      commitAnim.from = deck.commit
+       commitAnim.restart()
++    } else if (Style.duration(1) > 0 && isSelectedCurrentBackground()) {
++      flushPendingTransition()
++      fadeOut.stop()
++      commitAnim.stop()
++      commitFadeOut.stop()
++      deck.reveal = 1
++      cancelExpandAnim.from = deck.commit
++      cancelExpandAnim.restart()
+     } else {
+       flushPendingTransition()
+       commitAnim.stop()
++      cancelExpandAnim.stop()
+       commitFadeOut.stop()
+       deck.commit = 0
+       fadeOut.restart()
+@@ -253,12 +290,35 @@ Item {
+     easing.bezierCurve: Style.easeOut
+   }
+ 
++  // Cinematic pullback when opening the wallpaper picker: the active fullscreen
++  // wallpaper smoothly contracts into the center slanted slice while neighbor
++  // slices sweep in from both edges and the section bar / title glide into place.
++  ParallelAnimation {
++    id: openAnim
++    NumberAnimation {
++      target: deck
++      property: "reveal"
++      from: 0
++      to: 1
++      duration: Style.duration(150)
++      easing.type: Easing.OutCubic
++    }
++    NumberAnimation {
++      target: deck
++      property: "commit"
++      from: 1
++      to: 0
++      duration: Style.duration(580)
++      easing.type: Easing.OutQuint
++    }
++  }
++
+   NumberAnimation {
+     id: fadeOut
+     target: deck
+     property: "reveal"
+     to: 0
+-    duration: Style.duration(110)
++    duration: Style.duration(200)
+     easing.type: Easing.OutCubic
+     onFinished: {
+       root.deckShown = root.deckOpen
+@@ -266,6 +326,20 @@ Item {
+     }
+   }
+ 
++  // When canceling on the already-active wallpaper, glide back out to fullscreen.
++  NumberAnimation {
++    id: cancelExpandAnim
++    target: deck
++    property: "commit"
++    from: 0
++    to: 1
++    duration: Style.duration(420)
++    easing.type: Easing.InOutCubic
++    onFinished: {
++      if (!root.deckOpen) commitFadeOut.restart()
++    }
++  }
++
+   // Once hero's header has been probed by prepare(), hand off to
+   // background.transition(hero, full) so oldFrame paints hero immediately
+   // while base stays intact (zero black flash) and incomingFrame upgrades to
+@@ -286,7 +360,7 @@ Item {
+     property: "commit"
+     from: 0
+     to: 1
+-    duration: Style.duration(2700)
++    duration: Style.duration(750)
+     easing.type: Easing.InOutCubic
+     onFinished: {
+       root.flushPendingTransition()
+@@ -299,7 +373,7 @@ Item {
+     target: deck
+     property: "reveal"
+     to: 0
+-    duration: Style.duration(450)
++    duration: Style.duration(180)
+     easing.type: Easing.OutCubic
+     onFinished: {
+       root.deckShown = root.deckOpen
+@@ -338,7 +412,7 @@ Item {
+     if (openPending === "backgrounds") {
+       showBackgrounds()
+     } else if (deckOpen && deck.kind === "backgrounds" && next.items.length > 0) {
+-      deck.replaceThemes(next.items, deck.selected ? deck.selected.name : next.current)
++      deck.replaceThemes(next.items, deck.selected ? deck.selected.name : next.current, next.sections)
+     }
+   }
+ 
+@@ -496,7 +570,7 @@ Item {
+         // Before the deck shows, only a way out works.
+         if (!root.deckOpen) event.accepted = true
+         else if (root.pendingDelete) event.accepted = confirm.handleKey(event)
+-        else if (deck.reveal === 0 && !fadeIn.running) {
++        else if (deck.reveal === 0 && !fadeIn.running && !openAnim.running) {
+           if (event.key === Qt.Key_Escape) root.closeDeck()
+           event.accepted = true
+         } else event.accepted = deck.handleKey(event)
+@@ -509,6 +583,9 @@ Item {
+         held: root.warm || root.deckOpen
+         interactive: root.deckOpen && !root.pendingDelete
+         onPrimedChanged: root.revealWhenReady()
++        onTargetChanged: root.finishOpenAnim()
++        onActiveSectionChanged: root.finishOpenAnim()
++        onFilterChanged: root.finishOpenAnim()
+         onApplied: item => root.apply(item)
+         onCanceled: root.closeDeck()
+         onDeleteRequested: name => {

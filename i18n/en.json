@@ -1,0 +1,16 @@
+{
+  "title": "Ambient Desktop",
+  "tooltip": "Wallpaper Ambience & Auto-Hide Bar",
+  "playing": "Playing",
+  "silenced": "Silenced",
+  "muted": "Muted",
+  "ducked": "Menu quiet",
+  "noTrack": "No track for this wallpaper",
+  "volume": "Volume",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "prev": "Previous",
+  "next": "Next",
+  "autoHide": "Auto-hide bar",
+  "autoHideDetail": "%1s without mouse"
+}

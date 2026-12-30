@@ -1,0 +1,147 @@
+--- /usr/share/omarchy/shell/plugins/bar/Bar.qml	2026-12-09 18:13:59.000000000 -0500
++++ /home/samfortachon/.config/omarchy/plugins/samfortachon.bar/Bar.qml	2026-12-30 12:18:06.533648560 -0500
+@@ -123,7 +123,7 @@
+   property bool foregroundAnimationWanted: true
+   readonly property bool foregroundAnimationEnabled: foregroundAnimationWanted && !consoleFading
+   property color background: Commons.Color.bar.background
+-  readonly property color glassBackground: Qt.rgba(background.r, background.g, background.b, Math.min(background.a, 0.35))
++  readonly property color glassBackground: Qt.rgba(background.r, background.g, background.b, Math.min(background.a, 0.38))
+   property color urgent: Commons.Color.bar.active
+ 
+   // A theme change cross-fades the bar's colors. Cycling the background
+@@ -1901,7 +1901,7 @@
+   // background switch's cover sits above the mist windows and draws the mist
+   // itself from these (BackgroundIntro).
+   property real mistLevel: barMist && !barHidden ? 1 : 0
+-  Behavior on mistLevel { NumberAnimation { duration: root.colorFadeDuration; easing.type: root.colorFadeEasing } }
++  Behavior on mistLevel { NumberAnimation { duration: Style.duration(550); easing.type: Easing.InOutCubic } }
+   function mistDepthFor(screen) {
+     return Math.round(thicknessFor(screen) * 1.5)
+   }
+@@ -1911,7 +1911,7 @@
+ 
+     readonly property int depth: root.mistDepthFor(screen)
+ 
+-    visible: root.requestedTransparent && !root.barHidden
++    visible: root.requestedTransparent && root.mistLevel > 0.001
+     color: "transparent"
+     surfaceFormat.opaque: false
+     exclusionMode: ExclusionMode.Ignore
+@@ -1956,8 +1956,8 @@
+     // instead of growing once the windows are laid out. The wait ends once, for
+     // good: when the mode settles it, or after two seconds without one.
+     visible: cutoutWaitOver || !cutoutPending
+-    // An explicit zone instead of Auto, so it moves with the surface's
+-    // thickness in the same commit (settle below).
++    // Reserve space while visible so open windows lift smoothly above the bar,
++    // and release it while hidden so windows expand back to full height.
+     exclusionMode: root.barHidden ? ExclusionMode.Ignore : ExclusionMode.Normal
+     exclusiveZone: surfaceThickness
+ 
+@@ -1966,14 +1966,23 @@
+     readonly property bool dragActive: (root.barDragSource !== null && root.sameWindow(root.barDragWindow, barWindow)) ||
+       (root.barMoveActive && root.sameWindow(root.barMoveWindow, barWindow))
+ 
+-    // Parked by its whole thickness, so none of it stays on screen however
+-    // thick a notch floor makes it.
++    // Smooth, unhurried slide + fade when auto-hiding or revealing the bar.
++    property real hideProgress: root.barHidden ? 1 : 0
++    Behavior on hideProgress {
++      NumberAnimation {
++        duration: Style.duration(root.barHidden ? 550 : 600)
++        easing.type: root.barHidden ? Easing.InOutCubic : Easing.OutCubic
++      }
++    }
++
++    // Keep the transparent surface parked in place while barStrip glides smoothly
++    // in and out; when hidden, `mask` makes it fully click-through.
+     // qmllint disable unresolved-type
+     margins {
+-      top: root.barHidden && barWindow.surfaceEdge === "top" ? -barWindow.surfaceThickness : 0
+-      bottom: root.barHidden && barWindow.surfaceEdge === "bottom" ? -barWindow.surfaceThickness : 0
+-      left: root.barHidden && barWindow.surfaceEdge === "left" ? -barWindow.surfaceThickness : 0
+-      right: root.barHidden && barWindow.surfaceEdge === "right" ? -barWindow.surfaceThickness : 0
++      top: 0
++      bottom: 0
++      left: 0
++      right: 0
+     }
+     // qmllint enable unresolved-type
+ 
+@@ -2151,40 +2160,49 @@
+     // above whenever a window on any other workspace leaves fullscreen, or
+     // the layer remaps. The invisible strip would then take the clicks meant
+     // for the top of the fullscreen window.
+-    mask: underFullscreen && !dragActive ? noInputRegion : null
++    mask: ((underFullscreen || root.barHidden) && !dragActive) ? noInputRegion : null
+ 
+     Region {
+       id: noInputRegion
+     }
+ 
+-    // The bar itself, along its screen edge.
++    // Clip the sliding strip cleanly to the bar's edge bounds.
+     Item {
+-      id: barStrip
+-      opacity: barWindow.settle === "" && !barWindow.resizeDue ? 1 : 0
++      anchors.fill: parent
++      clip: true
+ 
+-      x: root.position === "right" ? parent.width - barWindow.thickness : 0
+-      y: root.position === "bottom" ? parent.height - barWindow.thickness : 0
+-      width: root.vertical ? barWindow.thickness : parent.width
+-      height: root.vertical ? parent.height : barWindow.thickness
+-
+-      Rectangle {
+-        anchors.fill: parent
+-        color: root.transparent ? "transparent" : (root.glassy ? root.glassBackground : root.background)
+-      }
+-
+-      // Fills a clear or glassy bar with the theme background while the Quake
+-      // console is down, along the same blend as the text (consoleBlend), so
+-      // the bar settles as the panel lands and clears as it retracts.
+-      Rectangle {
+-        anchors.fill: parent
+-        color: root.background
+-        visible: opacity > 0 && (root.transparent || root.glassy)
+-        opacity: root.consoleBlend
+-      }
+-
+-      Loader {
+-        anchors.fill: parent
+-        sourceComponent: root.vertical ? verticalBar : horizontalBar
++      // The bar itself, along its screen edge.
++      Item {
++        id: barStrip
++        opacity: (barWindow.settle === "" && !barWindow.resizeDue ? 1 : 0) * Math.max(0, 1 - barWindow.hideProgress)
++
++        readonly property real slideOffset: barWindow.thickness * barWindow.hideProgress
++        x: (root.position === "right" ? parent.width - barWindow.thickness : 0)
++          + (root.position === "right" ? slideOffset : (root.position === "left" ? -slideOffset : 0))
++        y: (root.position === "bottom" ? parent.height - barWindow.thickness : 0)
++          + (root.position === "bottom" ? slideOffset : (root.position === "top" ? -slideOffset : 0))
++        width: root.vertical ? barWindow.thickness : parent.width
++        height: root.vertical ? parent.height : barWindow.thickness
++
++        Rectangle {
++          anchors.fill: parent
++          color: root.transparent ? "transparent" : (root.glassy ? root.glassBackground : root.background)
++        }
++
++        // Fills a clear or glassy bar with the theme background while the Quake
++        // console is down, along the same blend as the text (consoleBlend), so
++        // the bar settles as the panel lands and clears as it retracts.
++        Rectangle {
++          anchors.fill: parent
++          color: root.background
++          visible: opacity > 0 && (root.transparent || root.glassy)
++          opacity: root.consoleBlend
++        }
++
++        Loader {
++          anchors.fill: parent
++          sourceComponent: root.vertical ? verticalBar : horizontalBar
++        }
+       }
+     }
+ 

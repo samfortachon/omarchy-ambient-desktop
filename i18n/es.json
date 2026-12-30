@@ -1,0 +1,16 @@
+{
+  "title": "Ambient Desktop",
+  "tooltip": "Sonido de fondo y barra automática",
+  "playing": "Sonando",
+  "silenced": "En silencio",
+  "muted": "Silenciado",
+  "ducked": "Menú en bajo",
+  "noTrack": "Sin canción para este fondo",
+  "volume": "Volumen",
+  "mute": "Silenciar",
+  "unmute": "Activar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "autoHide": "Ocultar barra",
+  "autoHideDetail": "%1s sin ratón"
+}

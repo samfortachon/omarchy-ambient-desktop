@@ -1,0 +1,629 @@
+{
+  "volume": 55,
+  "picker_volume_ratio": 0.55,
+  "fade_in_ms": 2000,
+  "fade_out_ms": 2500,
+  "duck_ms": 600,
+  "shuffle": false,
+  "background_link": "~/.local/state/omarchy/current/background",
+  "sections": {
+    "hollow-knight": {
+      "tracks": [
+        {
+          "title": "Hollow Knight OST - Mantis Lords",
+          "file": "audio/hollow-knight/01-mantis-lords.opus",
+          "source": "https://www.youtube.com/watch?v=Lp5M2BAXwSo"
+        },
+        {
+          "title": "Hollow Knight OST - City of Tears",
+          "file": "audio/hollow-knight/02-city-of-tears.opus",
+          "source": "https://www.youtube.com/watch?v=MJDn70jh1V0"
+        },
+        {
+          "title": "Hollow Knight OST - Greenpath",
+          "file": "audio/hollow-knight/03-greenpath.opus",
+          "source": "https://www.youtube.com/watch?v=fWquuWkHVP4"
+        },
+        {
+          "title": "Hollow Knight OST - Hornet",
+          "file": "audio/hollow-knight/04-hornet.opus",
+          "source": "https://www.youtube.com/watch?v=7xkM8mWC4Kk"
+        },
+        {
+          "title": "Hollow Knight OST - Dirtmouth",
+          "file": "audio/hollow-knight/05-dirtmouth.opus",
+          "source": "https://www.youtube.com/watch?v=NSlkW1fFkyo"
+        },
+        {
+          "title": "Hollow Knight OST - Reflection",
+          "file": "audio/hollow-knight/06-reflection.opus",
+          "source": "https://www.youtube.com/watch?v=nC3Dd3eqZy8"
+        },
+        {
+          "title": "Hollow Knight OST - Resting Grounds",
+          "file": "audio/hollow-knight/07-resting-grounds.opus",
+          "source": "https://www.youtube.com/watch?v=CgrBJDU2yvQ"
+        },
+        {
+          "title": "Hollow Knight OST - Enter Hallownest",
+          "file": "audio/hollow-knight/08-enter-hallownest.opus",
+          "source": "https://www.youtube.com/watch?v=243Uguc-6mQ"
+        },
+        {
+          "title": "Hollow Knight OST - Sealed Vessel",
+          "file": "audio/hollow-knight/09-sealed-vessel.opus",
+          "source": "https://www.youtube.com/watch?v=ze0Rk-m0w2A"
+        },
+        {
+          "title": "Hollow Knight OST - Soul Sanctum",
+          "file": "audio/hollow-knight/10-soul-sanctum.opus",
+          "source": "https://www.youtube.com/watch?v=pvpCX9qtyZE"
+        },
+        {
+          "title": "Hollow Knight: Silksong OST - Lace",
+          "file": "audio/hollow-knight/11-lace-silksong.opus",
+          "source": "https://www.youtube.com/watch?v=zRs58D34OLY"
+        },
+        {
+          "title": "Hollow Knight OST - Crossroads",
+          "file": "audio/hollow-knight/12-crossroads.opus",
+          "source": "https://www.youtube.com/watch?v=eX4de4BH5lM"
+        },
+        {
+          "title": "Hollow Knight OST - White Palace",
+          "file": "audio/hollow-knight/13-white-palace.opus",
+          "source": "https://www.youtube.com/watch?v=4JWANCA-Pbw"
+        },
+        {
+          "title": "Hollow Knight OST - Queen's Gardens",
+          "file": "audio/hollow-knight/14-queens-gardens.opus",
+          "source": "https://www.youtube.com/watch?v=O_g-JmMfpF4"
+        },
+        {
+          "title": "Hollow Knight OST - Nightmare King (Grimm)",
+          "file": "audio/hollow-knight/15-nightmare-king.opus",
+          "source": "https://www.youtube.com/watch?v=Mq8E_1LkoAc"
+        }
+      ]
+    },
+    "ciudad": {
+      "tracks": [
+        {
+          "title": "VØJ, Narvent - Memory Reboot",
+          "file": "audio/ciudad/01-memory-reboot.opus",
+          "source": "https://www.youtube.com/watch?v=wL8DVHuWI7Y"
+        },
+        {
+          "title": "Kavinsky - Nightcall",
+          "file": "audio/ciudad/02-nightcall.opus",
+          "source": "https://www.youtube.com/watch?v=MV_3Dpw-BRY"
+        },
+        {
+          "title": "HOME - Resonance",
+          "file": "audio/ciudad/03-resonance.opus",
+          "source": "https://www.youtube.com/watch?v=8GW6sLrK40k"
+        },
+        {
+          "title": "Øneheart x Reidenshi - Snowfall",
+          "file": "audio/ciudad/04-snowfall.opus",
+          "source": "https://www.youtube.com/watch?v=LlN8MPS7KQs"
+        },
+        {
+          "title": "Vangelis - Blade Runner Blues",
+          "file": "audio/ciudad/05-blade-runner-blues.opus",
+          "source": "https://www.youtube.com/watch?v=ECYLHiXvrBQ"
+        },
+        {
+          "title": "M83 - Midnight City",
+          "file": "audio/ciudad/06-midnight-city.opus",
+          "source": "https://www.youtube.com/watch?v=dX3k_QDnzHE"
+        },
+        {
+          "title": "The Midnight - Sunset",
+          "file": "audio/ciudad/07-sunset-midnight.opus",
+          "source": "https://www.youtube.com/watch?v=URma_gu1aNE"
+        },
+        {
+          "title": "Rosa Walton - I Really Want to Stay at Your House",
+          "file": "audio/ciudad/08-stay-at-your-house.opus",
+          "source": "https://www.youtube.com/watch?v=KvMY1uzSC1E"
+        },
+        {
+          "title": "Hans Zimmer - 2049 (Blade Runner 2049)",
+          "file": "audio/ciudad/09-blade-runner-2049.opus",
+          "source": "https://www.youtube.com/watch?v=d3clrkLNTSA"
+        },
+        {
+          "title": "Daft Punk - Veridis Quo",
+          "file": "audio/ciudad/10-veridis-quo.opus",
+          "source": "https://www.youtube.com/watch?v=TCd6PfxOy0Y"
+        },
+        {
+          "title": "Lorn - Acid Rain",
+          "file": "audio/ciudad/11-acid-rain.opus",
+          "source": "https://www.youtube.com/watch?v=nxg4C365LbQ"
+        },
+        {
+          "title": "Timecop1983 - On the Run",
+          "file": "audio/ciudad/12-on-the-run.opus",
+          "source": "https://www.youtube.com/watch?v=_Ci0Kgdpgsw"
+        },
+        {
+          "title": "Nujabes - Aruarian Dance",
+          "file": "audio/ciudad/13-aruarian-dance.opus",
+          "source": "https://www.youtube.com/watch?v=qYcoJpqCha4"
+        },
+        {
+          "title": "Pastel Ghost - Silhouette",
+          "file": "audio/ciudad/14-silhouette.opus",
+          "source": "https://www.youtube.com/watch?v=dwn7xRsyb4Y"
+        },
+        {
+          "title": "Daft Punk - Something About Us",
+          "file": "audio/ciudad/15-something-about-us.opus",
+          "source": "https://www.youtube.com/watch?v=em0MknB6wFo"
+        }
+      ]
+    },
+    "paisajes": {
+      "tracks": [
+        {
+          "title": "Jeremy Soule - Secunda (Skyrim OST)",
+          "file": "audio/paisajes/01-secunda.opus",
+          "source": "https://www.youtube.com/watch?v=VPgZFgOvJDE"
+        },
+        {
+          "title": "Jeremy Soule - Far Horizons (Skyrim OST)",
+          "file": "audio/paisajes/02-far-horizons.opus",
+          "source": "https://www.youtube.com/watch?v=ZarbRbkV4ak"
+        },
+        {
+          "title": "C418 - Sweden (Minecraft OST)",
+          "file": "audio/paisajes/03-sweden.opus",
+          "source": "https://www.youtube.com/watch?v=aBkTkxKDduc"
+        },
+        {
+          "title": "Joe Hisaishi - One Summer's Day (Spirited Away)",
+          "file": "audio/paisajes/04-one-summers-day.opus",
+          "source": "https://www.youtube.com/watch?v=TK1Ij_-mank"
+        },
+        {
+          "title": "Gareth Coker - Light of Nibel (Ori OST)",
+          "file": "audio/paisajes/05-light-of-nibel.opus",
+          "source": "https://www.youtube.com/watch?v=t6vWDz5NzOY"
+        },
+        {
+          "title": "Jeremy Soule - The Streets of Whiterun (Skyrim OST)",
+          "file": "audio/paisajes/06-streets-of-whiterun.opus",
+          "source": "https://www.youtube.com/watch?v=j7GGMjCDtyg"
+        },
+        {
+          "title": "C418 - Wet Hands (Minecraft OST)",
+          "file": "audio/paisajes/07-wet-hands.opus",
+          "source": "https://www.youtube.com/watch?v=lq1vZxM-Iic"
+        },
+        {
+          "title": "Hans Zimmer - Cornfield Chase (Interstellar)",
+          "file": "audio/paisajes/08-cornfield-chase.opus",
+          "source": "https://www.youtube.com/watch?v=JuSsvM8B4Jc"
+        },
+        {
+          "title": "Ludovico Einaudi - Nuvole Bianche",
+          "file": "audio/paisajes/09-nuvole-bianche.opus",
+          "source": "https://www.youtube.com/watch?v=VUCI-1vIbUo"
+        },
+        {
+          "title": "Howard Shore - Concerning Hobbits (LOTR)",
+          "file": "audio/paisajes/10-concerning-hobbits.opus",
+          "source": "https://www.youtube.com/watch?v=CL_3mlOPnGI"
+        },
+        {
+          "title": "C418 - Mice on Venus (Minecraft OST)",
+          "file": "audio/paisajes/11-mice-on-venus.opus",
+          "source": "https://www.youtube.com/watch?v=DZ47H84Bc_Q"
+        },
+        {
+          "title": "Joe Hisaishi - Merry-Go-Round of Life",
+          "file": "audio/paisajes/12-merry-go-round.opus",
+          "source": "https://www.youtube.com/watch?v=f7SS57LFPco"
+        },
+        {
+          "title": "Zelda: Breath of the Wild - Hateno Village",
+          "file": "audio/paisajes/13-hateno-village.opus",
+          "source": "https://www.youtube.com/watch?v=Uj07-YU5cTk"
+        },
+        {
+          "title": "C418 - Aria Math (Minecraft OST)",
+          "file": "audio/paisajes/14-aria-math.opus",
+          "source": "https://www.youtube.com/watch?v=atgjKEgSqSU"
+        },
+        {
+          "title": "Jeremy Soule - Ancient Stones (Skyrim OST)",
+          "file": "audio/paisajes/15-ancient-stones.opus",
+          "source": "https://www.youtube.com/watch?v=mmZGrvAvPZM"
+        }
+      ]
+    },
+    "star-wars": {
+      "tracks": [
+        {
+          "title": "John Williams - The Imperial March",
+          "file": "audio/star-wars/01-imperial-march.opus",
+          "source": "https://www.youtube.com/watch?v=u7HF4JG1pOg"
+        },
+        {
+          "title": "John Williams - Duel of the Fates",
+          "file": "audio/star-wars/02-duel-of-fates.opus",
+          "source": "https://www.youtube.com/watch?v=D_2bluVPsb0"
+        },
+        {
+          "title": "John Williams - Binary Sunset (The Force Theme)",
+          "file": "audio/star-wars/03-binary-sunset.opus",
+          "source": "https://www.youtube.com/watch?v=u2W5YPQJqUs"
+        },
+        {
+          "title": "Ludwig Göransson - The Mandalorian",
+          "file": "audio/star-wars/04-the-mandalorian.opus",
+          "source": "https://www.youtube.com/watch?v=6zZFHLmNJOA"
+        },
+        {
+          "title": "John Williams - Battle of the Heroes",
+          "file": "audio/star-wars/05-battle-of-the-heroes.opus",
+          "source": "https://www.youtube.com/watch?v=FHuD5y-PZM0"
+        },
+        {
+          "title": "Michael Giacchino - The Imperial Suite (Rogue One)",
+          "file": "audio/star-wars/06-imperial-suite.opus",
+          "source": "https://www.youtube.com/watch?v=-C2wCcuKmLI"
+        },
+        {
+          "title": "John Williams - The Asteroid Field",
+          "file": "audio/star-wars/07-asteroid-field.opus",
+          "source": "https://www.youtube.com/watch?v=alUaFs_MSio"
+        },
+        {
+          "title": "John Williams - Star Wars Main Title",
+          "file": "audio/star-wars/08-main-title.opus",
+          "source": "https://www.youtube.com/watch?v=54hoKbTWon4"
+        },
+        {
+          "title": "John Williams - Anakin's Dark Deeds",
+          "file": "audio/star-wars/09-anakins-dark-deeds.opus",
+          "source": "https://www.youtube.com/watch?v=FVWr249AUq4"
+        },
+        {
+          "title": "John Williams - Kylo Ren Arrives at the Battle",
+          "file": "audio/star-wars/10-kylo-ren.opus",
+          "source": "https://www.youtube.com/watch?v=NRRPCjr1Ito"
+        },
+        {
+          "title": "John Williams - TIE Fighter Attack",
+          "file": "audio/star-wars/11-tie-fighter-attack.opus",
+          "source": "https://www.youtube.com/watch?v=ADfAgqrNCsM"
+        },
+        {
+          "title": "John Williams - Across the Stars",
+          "file": "audio/star-wars/12-across-the-stars.opus",
+          "source": "https://www.youtube.com/watch?v=7wMiMDBHnJ0"
+        },
+        {
+          "title": "John Williams - Anakin's Betrayal",
+          "file": "audio/star-wars/13-anakins-betrayal.opus",
+          "source": "https://www.youtube.com/watch?v=m2p-im7cxa4"
+        },
+        {
+          "title": "John Williams - March of the Resistance",
+          "file": "audio/star-wars/14-march-of-the-resistance.opus",
+          "source": "https://www.youtube.com/watch?v=ueqKtype7Kk"
+        },
+        {
+          "title": "John Williams - Princess Leia's Theme",
+          "file": "audio/star-wars/15-leias-theme.opus",
+          "source": "https://www.youtube.com/watch?v=eyHOUMWw5_M"
+        }
+      ]
+    }
+  },
+  "wallpapers": {
+    "hollow-knight-hornet-duel-4k.jpg": {
+      "title": "Hollow Knight OST - Mantis Lords",
+      "file": "audio/hollow-knight/01-mantis-lords.opus",
+      "source": "https://www.youtube.com/watch?v=Lp5M2BAXwSo"
+    },
+    "hollow-knight-city-of-tears.jpg": {
+      "title": "Hollow Knight OST - City of Tears",
+      "file": "audio/hollow-knight/02-city-of-tears.opus",
+      "source": "https://www.youtube.com/watch?v=MJDn70jh1V0"
+    },
+    "hollow-knight-greenpath-emerald-4k.jpg": {
+      "title": "Hollow Knight OST - Greenpath",
+      "file": "audio/hollow-knight/03-greenpath.opus",
+      "source": "https://www.youtube.com/watch?v=fWquuWkHVP4"
+    },
+    "hollow-knight-hornet-portrait-4k.png": {
+      "title": "Hollow Knight OST - Hornet",
+      "file": "audio/hollow-knight/04-hornet.opus",
+      "source": "https://www.youtube.com/watch?v=7xkM8mWC4Kk"
+    },
+    "hollow-knight-dirtmouth-lantern.jpg": {
+      "title": "Hollow Knight OST - Dirtmouth",
+      "file": "audio/hollow-knight/05-dirtmouth.opus",
+      "source": "https://www.youtube.com/watch?v=NSlkW1fFkyo"
+    },
+    "hollow-knight-blue-lake-quirrel.jpg": {
+      "title": "Hollow Knight OST - Reflection",
+      "file": "audio/hollow-knight/06-reflection.opus",
+      "source": "https://www.youtube.com/watch?v=nC3Dd3eqZy8"
+    },
+    "hollow-knight-campfire-overlook.jpg": {
+      "title": "Hollow Knight OST - Resting Grounds",
+      "file": "audio/hollow-knight/07-resting-grounds.opus",
+      "source": "https://www.youtube.com/watch?v=CgrBJDU2yvQ"
+    },
+    "hollow-knight-hallownest-overlook-4k.jpg": {
+      "title": "Hollow Knight OST - Enter Hallownest",
+      "file": "audio/hollow-knight/08-enter-hallownest.opus",
+      "source": "https://www.youtube.com/watch?v=243Uguc-6mQ"
+    },
+    "hollow-knight-hornet-abyss-4k.png": {
+      "title": "Hollow Knight OST - Sealed Vessel",
+      "file": "audio/hollow-knight/09-sealed-vessel.opus",
+      "source": "https://www.youtube.com/watch?v=ze0Rk-m0w2A"
+    },
+    "hollow-knight-hornet-deepnest-4k.jpg": {
+      "title": "Hollow Knight OST - Soul Sanctum",
+      "file": "audio/hollow-knight/10-soul-sanctum.opus",
+      "source": "https://www.youtube.com/watch?v=pvpCX9qtyZE"
+    },
+    "hollow-knight-hornet-silksong-4k.png": {
+      "title": "Hollow Knight: Silksong OST - Lace",
+      "file": "audio/hollow-knight/11-lace-silksong.opus",
+      "source": "https://www.youtube.com/watch?v=zRs58D34OLY"
+    },
+    "hollow-knight-kings-pass-4k.jpg": {
+      "title": "Hollow Knight OST - Crossroads",
+      "file": "audio/hollow-knight/12-crossroads.opus",
+      "source": "https://www.youtube.com/watch?v=eX4de4BH5lM"
+    },
+    "hollow-knight-memorial-fountain.jpg": {
+      "title": "Hollow Knight OST - White Palace",
+      "file": "audio/hollow-knight/13-white-palace.opus",
+      "source": "https://www.youtube.com/watch?v=4JWANCA-Pbw"
+    },
+    "hollow-knight-queens-gardens.jpg": {
+      "title": "Hollow Knight OST - Queen's Gardens",
+      "file": "audio/hollow-knight/14-queens-gardens.opus",
+      "source": "https://www.youtube.com/watch?v=O_g-JmMfpF4"
+    },
+    "hollow-knight-silksong-forge-4k.png": {
+      "title": "Hollow Knight OST - Nightmare King (Grimm)",
+      "file": "audio/hollow-knight/15-nightmare-king.opus",
+      "source": "https://www.youtube.com/watch?v=Mq8E_1LkoAc"
+    },
+    "ciudad-cyberpunk-teal-street.jpg": {
+      "title": "VØJ, Narvent - Memory Reboot",
+      "file": "audio/ciudad/01-memory-reboot.opus",
+      "source": "https://www.youtube.com/watch?v=wL8DVHuWI7Y"
+    },
+    "ciudad-tokyo-alley-night-4k.jpg": {
+      "title": "Kavinsky - Nightcall",
+      "file": "audio/ciudad/02-nightcall.opus",
+      "source": "https://www.youtube.com/watch?v=MV_3Dpw-BRY"
+    },
+    "ciudad-purple-skyline-4k.jpg": {
+      "title": "HOME - Resonance",
+      "file": "audio/ciudad/03-resonance.opus",
+      "source": "https://www.youtube.com/watch?v=8GW6sLrK40k"
+    },
+    "ciudad-snowy-vending-alley-4k.jpg": {
+      "title": "Øneheart x Reidenshi - Snowfall",
+      "file": "audio/ciudad/04-snowfall.opus",
+      "source": "https://www.youtube.com/watch?v=LlN8MPS7KQs"
+    },
+    "ciudad-cyberpunk-rain-4k.jpg": {
+      "title": "Vangelis - Blade Runner Blues",
+      "file": "audio/ciudad/05-blade-runner-blues.opus",
+      "source": "https://www.youtube.com/watch?v=ECYLHiXvrBQ"
+    },
+    "ciudad-aerial-night-river-4k.png": {
+      "title": "M83 - Midnight City",
+      "file": "audio/ciudad/06-midnight-city.opus",
+      "source": "https://www.youtube.com/watch?v=dX3k_QDnzHE"
+    },
+    "ciudad-crescent-moon-skyline.png": {
+      "title": "The Midnight - Sunset",
+      "file": "audio/ciudad/07-sunset-midnight.opus",
+      "source": "https://www.youtube.com/watch?v=URma_gu1aNE"
+    },
+    "ciudad-cyberpunk-rooftop-neon.jpg": {
+      "title": "Rosa Walton - I Really Want to Stay at Your House",
+      "file": "audio/ciudad/08-stay-at-your-house.opus",
+      "source": "https://www.youtube.com/watch?v=KvMY1uzSC1E"
+    },
+    "ciudad-futuristic-megacity-4k.jpg": {
+      "title": "Hans Zimmer - 2049 (Blade Runner 2049)",
+      "file": "audio/ciudad/09-blade-runner-2049.opus",
+      "source": "https://www.youtube.com/watch?v=d3clrkLNTSA"
+    },
+    "ciudad-london-piccadilly-night-4k.jpg": {
+      "title": "Daft Punk - Veridis Quo",
+      "file": "audio/ciudad/10-veridis-quo.opus",
+      "source": "https://www.youtube.com/watch?v=TCd6PfxOy0Y"
+    },
+    "ciudad-midnight-storm-skyline-4k.jpg": {
+      "title": "Lorn - Acid Rain",
+      "file": "audio/ciudad/11-acid-rain.opus",
+      "source": "https://www.youtube.com/watch?v=nxg4C365LbQ"
+    },
+    "ciudad-neon-megacity-overlook-4k.jpg": {
+      "title": "Timecop1983 - On the Run",
+      "file": "audio/ciudad/12-on-the-run.opus",
+      "source": "https://www.youtube.com/watch?v=_Ci0Kgdpgsw"
+    },
+    "ciudad-tokyo-skyline-night-4k.png": {
+      "title": "Nujabes - Aruarian Dance",
+      "file": "audio/ciudad/13-aruarian-dance.opus",
+      "source": "https://www.youtube.com/watch?v=qYcoJpqCha4"
+    },
+    "ciudad-tokyo-tower-mist-4k.jpg": {
+      "title": "Pastel Ghost - Silhouette",
+      "file": "audio/ciudad/14-silhouette.opus",
+      "source": "https://www.youtube.com/watch?v=dwn7xRsyb4Y"
+    },
+    "ciudad-tokyo-tower-rain.jpg": {
+      "title": "Daft Punk - Something About Us",
+      "file": "audio/ciudad/15-something-about-us.opus",
+      "source": "https://www.youtube.com/watch?v=em0MknB6wFo"
+    },
+    "paisajes-aurora-twilight-lake-4k.png": {
+      "title": "Jeremy Soule - Secunda (Skyrim OST)",
+      "file": "audio/paisajes/01-secunda.opus",
+      "source": "https://www.youtube.com/watch?v=VPgZFgOvJDE"
+    },
+    "paisajes-snowy-peaks-glacier.jpg": {
+      "title": "Jeremy Soule - Far Horizons (Skyrim OST)",
+      "file": "audio/paisajes/02-far-horizons.opus",
+      "source": "https://www.youtube.com/watch?v=ZarbRbkV4ak"
+    },
+    "paisajes-misty-pine-forest.jpg": {
+      "title": "C418 - Sweden (Minecraft OST)",
+      "file": "audio/paisajes/03-sweden.opus",
+      "source": "https://www.youtube.com/watch?v=aBkTkxKDduc"
+    },
+    "paisajes-lantern-river-night-4k.jpg": {
+      "title": "Joe Hisaishi - One Summer's Day (Spirited Away)",
+      "file": "audio/paisajes/04-one-summers-day.opus",
+      "source": "https://www.youtube.com/watch?v=TK1Ij_-mank"
+    },
+    "paisajes-emerald-aurora-forest-4k.png": {
+      "title": "Gareth Coker - Light of Nibel (Ori OST)",
+      "file": "audio/paisajes/05-light-of-nibel.opus",
+      "source": "https://www.youtube.com/watch?v=t6vWDz5NzOY"
+    },
+    "paisajes-alpine-lake-reflection.jpg": {
+      "title": "Jeremy Soule - The Streets of Whiterun (Skyrim OST)",
+      "file": "audio/paisajes/06-streets-of-whiterun.opus",
+      "source": "https://www.youtube.com/watch?v=j7GGMjCDtyg"
+    },
+    "paisajes-autumn-alpine-valley.jpg": {
+      "title": "C418 - Wet Hands (Minecraft OST)",
+      "file": "audio/paisajes/07-wet-hands.opus",
+      "source": "https://www.youtube.com/watch?v=lq1vZxM-Iic"
+    },
+    "paisajes-crimson-mountain-dusk-4k.jpg": {
+      "title": "Hans Zimmer - Cornfield Chase (Interstellar)",
+      "file": "audio/paisajes/08-cornfield-chase.opus",
+      "source": "https://www.youtube.com/watch?v=JuSsvM8B4Jc"
+    },
+    "paisajes-dark-mountain-moon-5k.jpg": {
+      "title": "Ludovico Einaudi - Nuvole Bianche",
+      "file": "audio/paisajes/09-nuvole-bianche.opus",
+      "source": "https://www.youtube.com/watch?v=VUCI-1vIbUo"
+    },
+    "paisajes-faroe-cliffs-8k.jpg": {
+      "title": "Howard Shore - Concerning Hobbits (LOTR)",
+      "file": "audio/paisajes/10-concerning-hobbits.opus",
+      "source": "https://www.youtube.com/watch?v=CL_3mlOPnGI"
+    },
+    "paisajes-glacial-mirror-lake-4k.jpg": {
+      "title": "C418 - Mice on Venus (Minecraft OST)",
+      "file": "audio/paisajes/11-mice-on-venus.opus",
+      "source": "https://www.youtube.com/watch?v=DZ47H84Bc_Q"
+    },
+    "paisajes-golden-snow-valley.jpg": {
+      "title": "Joe Hisaishi - Merry-Go-Round of Life",
+      "file": "audio/paisajes/12-merry-go-round.opus",
+      "source": "https://www.youtube.com/watch?v=f7SS57LFPco"
+    },
+    "paisajes-green-terraced-valley.jpg": {
+      "title": "Zelda: Breath of the Wild - Hateno Village",
+      "file": "audio/paisajes/13-hateno-village.opus",
+      "source": "https://www.youtube.com/watch?v=Uj07-YU5cTk"
+    },
+    "paisajes-minimal-sunset-peaks-4k.png": {
+      "title": "C418 - Aria Math (Minecraft OST)",
+      "file": "audio/paisajes/14-aria-math.opus",
+      "source": "https://www.youtube.com/watch?v=atgjKEgSqSU"
+    },
+    "paisajes-starry-mountain-cave-5k.jpg": {
+      "title": "Jeremy Soule - Ancient Stones (Skyrim OST)",
+      "file": "audio/paisajes/15-ancient-stones.opus",
+      "source": "https://www.youtube.com/watch?v=mmZGrvAvPZM"
+    },
+    "star-wars-fleet-super-destroyer-4k.png": {
+      "title": "John Williams - The Imperial March",
+      "file": "audio/star-wars/01-imperial-march.opus",
+      "source": "https://www.youtube.com/watch?v=u7HF4JG1pOg"
+    },
+    "star-wars-vader-ahsoka-duel.png": {
+      "title": "John Williams - Duel of the Fates",
+      "file": "audio/star-wars/02-duel-of-fates.opus",
+      "source": "https://www.youtube.com/watch?v=D_2bluVPsb0"
+    },
+    "star-wars-death-star-dunes-5k.png": {
+      "title": "John Williams - Binary Sunset (The Force Theme)",
+      "file": "audio/star-wars/03-binary-sunset.opus",
+      "source": "https://www.youtube.com/watch?v=u2W5YPQJqUs"
+    },
+    "star-wars-mandalorian-sunset.jpg": {
+      "title": "Ludwig Göransson - The Mandalorian",
+      "file": "audio/star-wars/04-the-mandalorian.opus",
+      "source": "https://www.youtube.com/watch?v=6zZFHLmNJOA"
+    },
+    "star-wars-fleet-orbital-battle-4k.png": {
+      "title": "John Williams - Battle of the Heroes",
+      "file": "audio/star-wars/05-battle-of-the-heroes.opus",
+      "source": "https://www.youtube.com/watch?v=FHuD5y-PZM0"
+    },
+    "star-wars-empire-green-4k.jpg": {
+      "title": "Michael Giacchino - The Imperial Suite (Rogue One)",
+      "file": "audio/star-wars/06-imperial-suite.opus",
+      "source": "https://www.youtube.com/watch?v=-C2wCcuKmLI"
+    },
+    "star-wars-falcon-battle-4k.png": {
+      "title": "John Williams - The Asteroid Field",
+      "file": "audio/star-wars/07-asteroid-field.opus",
+      "source": "https://www.youtube.com/watch?v=alUaFs_MSio"
+    },
+    "star-wars-fleet-asteroids-4k.jpg": {
+      "title": "John Williams - Star Wars Main Title",
+      "file": "audio/star-wars/08-main-title.opus",
+      "source": "https://www.youtube.com/watch?v=54hoKbTWon4"
+    },
+    "star-wars-fleet-icy-rings-4k.png": {
+      "title": "John Williams - Anakin's Dark Deeds",
+      "file": "audio/star-wars/09-anakins-dark-deeds.opus",
+      "source": "https://www.youtube.com/watch?v=FVWr249AUq4"
+    },
+    "star-wars-stormtrooper-noir.jpg": {
+      "title": "John Williams - Kylo Ren Arrives at the Battle",
+      "file": "audio/star-wars/10-kylo-ren.opus",
+      "source": "https://www.youtube.com/watch?v=NRRPCjr1Ito"
+    },
+    "star-wars-tie-interceptor-4k.png": {
+      "title": "John Williams - TIE Fighter Attack",
+      "file": "audio/star-wars/11-tie-fighter-attack.opus",
+      "source": "https://www.youtube.com/watch?v=ADfAgqrNCsM"
+    },
+    "star-wars-trilogy-triptych.jpg": {
+      "title": "John Williams - Across the Stars",
+      "file": "audio/star-wars/12-across-the-stars.opus",
+      "source": "https://www.youtube.com/watch?v=7wMiMDBHnJ0"
+    },
+    "star-wars-vader-corridor-4k.jpg": {
+      "title": "John Williams - Anakin's Betrayal",
+      "file": "audio/star-wars/13-anakins-betrayal.opus",
+      "source": "https://www.youtube.com/watch?v=m2p-im7cxa4"
+    },
+    "star-wars-vader-emerald-8k.jpg": {
+      "title": "John Williams - March of the Resistance",
+      "file": "audio/star-wars/14-march-of-the-resistance.opus",
+      "source": "https://www.youtube.com/watch?v=ueqKtype7Kk"
+    },
+    "star-wars-vader-snowfall.jpg": {
+      "title": "John Williams - Princess Leia's Theme",
+      "file": "audio/star-wars/15-leias-theme.opus",
+      "source": "https://www.youtube.com/watch?v=eyHOUMWw5_M"
+    }
+  }
+}
