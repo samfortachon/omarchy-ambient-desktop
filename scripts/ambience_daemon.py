@@ -14,6 +14,7 @@ awake, session unlocked). Features:
 from __future__ import annotations
 
 import argparse
+import atexit
 import ctypes
 import json
 import logging
@@ -386,20 +387,12 @@ class MpvWorker:
             "--pause=yes",
             f"--input-ipc-server={self.ipc_path}",
         ]
-        def _set_pdeathsig() -> None:
-            try:
-                libc = ctypes.CDLL("libc.so.6")
-                libc.prctl(1, signal.SIGTERM)  # PR_SET_PDEATHSIG = 1
-            except Exception:
-                pass
-
         log.info("Starting mpv audio backend")
         self.proc = subprocess.Popen(
             cmd,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            preexec_fn=_set_pdeathsig,
         )
         self._current_playlist = ()
         self._current_volume = 0.0
@@ -415,6 +408,10 @@ class MpvWorker:
         return False
 
     def _kill_mpv(self) -> None:
+        if self.ipc_path.exists():
+            # Gracefully quit any live mpv listening on our private IPC socket
+            # (including a stale backend left behind by an earlier hard kill).
+            self._send(["quit"])
         if self.proc is not None:
             try:
                 self.proc.terminate()
@@ -637,6 +634,7 @@ class AmbientDesktopDaemon:
     def run(self) -> None:
         signal.signal(signal.SIGTERM, self._handle_signal)
         signal.signal(signal.SIGINT, self._handle_signal)
+        atexit.register(self.mpv.stop)
 
         if self.exit_on_stdin_eof:
             threading.Thread(target=self._watch_stdin, name="stdin-eof", daemon=True).start()
